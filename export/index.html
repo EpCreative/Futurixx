@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FUTURIXX — O futuro reúne experiências</title>
+    <meta
+      name="description"
+      content="Holding de hospitalidade, short stay e varejo. Hotel Chilli, Chilli Store e Edifício Barbarella."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+              display: ['"Space Grotesk"', "ui-sans-serif", "system-ui", "sans-serif"],
+              mono: ['"Space Mono"', "ui-monospace", "SFMono-Regular", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        background-color: #05060a;
+        color: #f5f6f8;
+        overflow-x: hidden;
+      }
+      .futurixx-wordmark {
+        background-image:
+          radial-gradient(
+            260px circle at var(--mx, 50%) var(--my, 40%),
+            rgba(255, 255, 255, 1) 0%,
+            rgba(216, 180, 254, 0.85) 35%,
+            transparent 70%
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.94) 0%,
+            rgba(208, 198, 245, 0.8) 38%,
+            rgba(125, 146, 208, 0.52) 70%,
+            rgba(232, 214, 255, 0.86) 100%
+          );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 14px 40px rgba(155, 132, 183, 0.28))
+          drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+      }
+    </style>
+  </head>
+  <body class="bg-[#05060A] text-[#F5F6F8] font-sans antialiased selection:bg-[#C084FC]/30 selection:text-white">
+    <main class="min-h-screen bg-[#05060A]">
+      <!-- Sticky 340svh Hero Runway -->
+      <div id="hero-wrapper" class="relative h-[340svh] bg-[#05060A]">
+        <section
+          id="hero-section"
+          class="sticky top-0 flex h-[100svh] flex-col justify-between overflow-hidden bg-[#05060A] pb-10 pt-5"
+        >
+          <!-- Three.js Starfield & Bokeh Canvas -->
+          <div id="three-container" aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden"></div>
+
+          <!-- Radial Atmosphere -->
+          <div
+            id="hero-glow"
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0 z-0 transition-all duration-500"
+          ></div>
+
+          <!-- Top Navigation -->
+          <header class="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between px-6">
+            <a href="#" class="font-mono text-xs tracking-[0.26em] text-white/75 uppercase transition hover:text-white">
+              FUTURIXX
+            </a>
+            <nav aria-label="Navegação principal" class="flex items-center gap-7">
+              <a href="#negocios" class="text-xs font-medium tracking-wide text-white/70 transition hover:text-white">Negócios</a>
+              <a href="#sobre" class="text-xs font-medium tracking-wide text-white/70 transition hover:text-white">Sobre</a>
+              <a href="#contato" class="text-xs font-medium tracking-wide text-white/70 transition hover:text-white">Contato</a>
+            </nav>
+          </header>
+
+          <!-- Wordmark & Headline -->
+          <div class="relative z-20 mx-auto mt-4 flex w-full max-w-5xl flex-col items-center px-6 text-center">
+            <h1 class="futurixx-wordmark select-none font-display text-[3.2rem] font-bold leading-none tracking-[0.14em] sm:text-[5rem] md:text-[6.25rem]">
+              FUTURIXX
+            </h1>
+            <p class="mt-3 font-display text-base font-medium tracking-[0.18em] text-white/95 uppercase sm:text-xl">
+              O FUTURO REÚNE EXPERIÊNCIAS.
+            </p>
+            <p class="mt-1.5 max-w-xl text-sm text-white/60 sm:text-base">
+              Holding de hospitalidade, short stay e varejo. Cada operação com marca, equipe e site próprios.
+            </p>
+          </div>
+
+          <!-- Interactive Tactile 3D Cards Stage -->
+          <div
+            id="cards-stage"
+            tabindex="0"
+            role="region"
+            aria-label="Portais de negócios da Futurixx"
+            class="relative mx-auto mt-2 flex h-[340px] w-full max-w-6xl touch-pan-y select-none items-center justify-center px-4 focus:outline-none sm:h-[385px] md:h-[405px]"
+          >
+            <div id="cards-track" class="relative z-20 isolate flex h-full w-full items-center justify-center [perspective:1400px]"></div>
+          </div>
+
+          <!-- Carousel Controls -->
+          <div class="relative z-20 mx-auto mt-1 flex flex-col items-center gap-2">
+            <p class="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
+              Clique na operação para ver detalhes e governança
+            </p>
+            <div class="flex items-center gap-4">
+              <button
+                id="btn-prev"
+                type="button"
+                aria-label="Negócio anterior"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition hover:border-white/35 hover:text-white"
+              >
+                ←
+              </button>
+              <div id="carousel-dots" class="flex items-center gap-2"></div>
+              <button
+                id="btn-next"
+                type="button"
+                aria-label="Próximo negócio"
+                class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition hover:border-white/35 hover:text-white"
+              >
+                →
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Portfolio Showcase -->
+      <section id="negocios" class="relative border-t border-white/10 bg-[#07090F] py-24">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono text-xs tracking-[0.22em] text-white/50 uppercase">
+                PORTFÓLIO DA HOLDING • 01 — 03
+              </p>
+              <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+                Três operações independentes.
+              </h2>
+            </div>
+            <div id="showcase-tabs" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="showcase-panel" class="mt-10 grid items-center gap-8 rounded-3xl border border-white/10 bg-[#0B0E17] p-6 sm:p-8 lg:grid-cols-12 lg:gap-12"></div>
+        </div>
+      </section>
+
+      <!-- Sobre a Futurixx -->
+      <section id="sobre" class="bg-[#F5F6F8] py-24 text-[#0D0F14]">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="mx-auto max-w-3xl text-center">
+            <p class="font-mono text-xs tracking-[0.24em] text-[#0D0F14]/55 uppercase">
+              SOBRE A FUTURIXX
+            </p>
+            <h2 class="mt-3 font-display text-3xl font-semibold tracking-tight text-[#0D0F14] sm:text-4xl">
+              Independência para cada marca. Visão integrada para o grupo.
+            </h2>
+            <p class="mt-5 text-base leading-relaxed text-[#0D0F14]/75 sm:text-lg">
+              A Futurixx é a holding que reúne operações de hospitalidade, short stay e varejo. Cada negócio tem marca, equipe e site próprios.
+            </p>
+            <p class="mt-2 text-sm text-[#0D0F14]/60">
+              A holding responde pela gestão, pelo padrão de operação e pela estratégia do grupo.
+            </p>
+          </div>
+
+          <div class="mt-14 grid gap-6 md:grid-cols-3">
+            <div class="rounded-2xl border border-[#0D0F14]/10 bg-white p-7 shadow-sm">
+              <span class="font-mono text-xs tracking-[0.2em] text-[#0D0F14]/45">01</span>
+              <h3 class="mt-3 font-display text-xl font-semibold text-[#0D0F14]">Gestão</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#0D0F14]/70">
+                Governança financeira, alocação de capital e suporte executivo para cada unidade operar com autonomia.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-[#0D0F14]/10 bg-white p-7 shadow-sm">
+              <span class="font-mono text-xs tracking-[0.2em] text-[#0D0F14]/45">02</span>
+              <h3 class="mt-3 font-display text-xl font-semibold text-[#0D0F14]">Padrão de operação</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#0D0F14]/70">
+                Consistência de serviço, hospitalidade e experiência física e digital em todas as pontas do grupo.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-[#0D0F14]/10 bg-white p-7 shadow-sm">
+              <span class="font-mono text-xs tracking-[0.2em] text-[#0D0F14]/45">03</span>
+              <h3 class="mt-3 font-display text-xl font-semibold text-[#0D0F14]">Estratégia</h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[#0D0F14]/70">
+                Posicionamento de marca, expansão imobiliária e sinergia entre hospitalidade, entretenimento e varejo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contato & Footer -->
+      <footer id="contato" class="border-t border-white/10 bg-[#05060A] pb-10 pt-16 text-white">
+        <div class="mx-auto max-w-6xl px-6">
+          <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <div>
+              <p class="font-mono text-xs tracking-[0.28em] text-white/45 uppercase">
+                FUTURIXX • HOLDING
+              </p>
+              <p class="mt-2.5 max-w-md text-sm leading-relaxed text-white/65">
+                Hospitalidade, varejo e experiências sob uma só marca.
+              </p>
+            </div>
+
+            <div class="grid gap-3 sm:grid-cols-3 lg:min-w-[600px]">
+              <a
+                href="mailto:contato@futurixx.com.br"
+                class="group rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 transition hover:border-white/30 hover:bg-white/[0.06]"
+              >
+                <div class="flex items-center justify-between text-white/45">
+                  <span class="font-mono text-[10px] tracking-[0.2em] uppercase">E-mail</span>
+                  <span>↗</span>
+                </div>
+                <p class="mt-2 truncate text-xs font-medium text-white/90 sm:text-sm">
+                  contato@futurixx.com.br
+                </p>
+              </a>
+
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5">
+                <div class="flex items-center justify-between text-white/45">
+                  <span class="font-mono text-[10px] tracking-[0.2em] uppercase">Telefone</span>
+                </div>
+                <p class="mt-2 text-xs font-medium text-white/90 sm:text-sm">
+                  (11) 0000-0000
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5">
+                <div class="flex items-center justify-between text-white/45">
+                  <span class="font-mono text-[10px] tracking-[0.2em] uppercase">Sede</span>
+                </div>
+                <p class="mt-2 text-xs font-medium text-white/90 sm:text-sm">
+                  São Paulo, SP
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
+            <p>© 2026 Futurixx. Todos os direitos reservados.</p>
+            <div class="flex items-center gap-6 font-mono text-[11px] tracking-wider uppercase">
+              <a href="#negocios" class="transition hover:text-white/80">Negócios</a>
+              <a href="#sobre" class="transition hover:text-white/80">Sobre</a>
+              <a href="#" class="transition hover:text-white/80">Topo</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Independent Operation & Governance Modal -->
+    <div
+      id="business-modal"
+      role="dialog"
+      aria-modal="true"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+    >
+      <div
+        id="modal-card"
+        class="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-3xl border bg-[#0A0D14] shadow-2xl"
+      ></div>
+    </div>
+
+    <script type="module">
+      import * as THREE from "https://unpkg.com/three@0.175.0/build/three.module.js";
+
+      const BUSINESSES = [
+        {
+          id: "hotel-chilli",
+          number: "01",
+          indexLabel: "01 / 03",
+          name: "Hotel Chilli",
+          category: "Hotel e entretenimento",
+          location: "Santa Cecília, São Paulo",
+          description:
+            "O Hotel Chilli reúne hospedagem e entretenimento adulto voltados ao público masculino, em Santa Cecília, São Paulo. No site oficial estão a estrutura da casa, a programação e as informações de acesso.",
+          metadata: ["Santa Cecília, São Paulo", "Público masculino adulto", "Hospedagem e lazer"],
+          primaryActionLabel: "Visitar Hotel Chilli",
+          primaryActionUrl: "https://hotelchilli.com.br",
+          image: "./images/hotel-chilli.jpg",
+          slotLabel: "AMBIENTE • 01",
+          accentHex: "#FB7185",
+          glowRgba: "rgba(251, 113, 133, 0.34)",
+          documents: [
+            { id: "hc-holding", label: "Vínculo societário", value: "Operação integrante da holding Futurixx", ok: true },
+            { id: "hc-url", label: "Site oficial", value: "https://hotelchilli.com.br", ok: true },
+            { id: "hc-loc", label: "Praça / Unidade", value: "Santa Cecília, São Paulo — SP", ok: true },
+            { id: "hc-scope", label: "Atuação & governança", value: "Hospedagem e entretenimento com equipe e gestão próprias", ok: true },
+          ],
+        },
+        {
+          id: "chilli-store",
+          number: "02",
+          indexLabel: "02 / 03",
+          name: "Chilli Store",
+          category: "Varejo da marca",
+          location: "E-commerce nacional",
+          description:
+            "A Chilli Store é o varejo da marca Hotel Chilli na internet. Na loja estão as roupas e os acessórios da marca, com pagamento online e frete calculado pelo CEP.",
+          metadata: ["Loja online", "Marca Hotel Chilli", "Entrega em todo o Brasil"],
+          primaryActionLabel: "Visitar Chilli Store",
+          primaryActionUrl: "https://shop.hotelchilli.com.br",
+          image: "./images/chilli-store.jpg",
+          slotLabel: "COLEÇÃO • 02",
+          accentHex: "#C084FC",
+          glowRgba: "rgba(192, 132, 252, 0.38)",
+          documents: [
+            { id: "cs-holding", label: "Vínculo societário", value: "Operação integrante da holding Futurixx", ok: true },
+            { id: "cs-url", label: "Site oficial", value: "https://shop.hotelchilli.com.br", ok: true },
+            { id: "cs-loc", label: "Canal & cobertura", value: "E-commerce próprio com entrega nacional", ok: true },
+            { id: "cs-scope", label: "Atuação & governança", value: "Varejo oficial da marca Chilli com operação independente", ok: true },
+          ],
+        },
+        {
+          id: "edificio-barbarella",
+          number: "03",
+          indexLabel: "03 / 03",
+          name: "Edifício Barbarella",
+          category: "Short stay",
+          location: "Copacabana, Rio de Janeiro",
+          description:
+            "O Edifício Barbarella reúne 17 apartamentos de short stay em Copacabana, Rio de Janeiro. No site oficial estão as unidades, a disponibilidade e a reserva direta.",
+          metadata: ["Copacabana, Rio de Janeiro", "17 apartamentos", "Reserva direta"],
+          featuredQuantity: { value: "17", label: "apartamentos" },
+          primaryActionLabel: "Visitar Edifício Barbarella",
+          primaryActionUrl: "https://edificiobarbarella.com.br",
+          image: "./images/edificio-barbarella.jpg",
+          slotLabel: "FACHADA • 03",
+          accentHex: "#38BDF8",
+          glowRgba: "rgba(56, 189, 248, 0.34)",
+          documents: [
+            { id: "eb-holding", label: "Vínculo societário", value: "Operação integrante da holding Futurixx", ok: true },
+            { id: "eb-url", label: "Site oficial", value: "https://edificiobarbarella.com.br", ok: true },
+            { id: "eb-loc", label: "Ativo imobiliário", value: "Copacabana, Rio de Janeiro — RJ", ok: true },
+            { id: "eb-scope", label: "Inventário & governança", value: "17 apartamentos de short stay com reserva direta", ok: true },
+          ],
+        },
+      ];
+
+      let activeIndex = 1;
+      let dragDelta = 0;
+      let isDragging = false;
+      let dragStart = null;
+      let hasDragged = false;
+      let lastScrollZone = null;
+      let wheelLock = 0;
+
+      const heroWrapper = document.getElementById("hero-wrapper");
+      const heroSection = document.getElementById("hero-section");
+      const heroGlow = document.getElementById("hero-glow");
+      const cardsStage = document.getElementById("cards-stage");
+      const cardsTrack = document.getElementById("cards-track");
+      const dotsEl = document.getElementById("carousel-dots");
+      const showcaseTabs = document.getElementById("showcase-tabs");
+      const showcasePanel = document.getElementById("showcase-panel");
+      const modal = document.getElementById("business-modal");
+      const modalCard = document.getElementById("modal-card");
+
+      function getRelativeOffset(index) {
+        let diff = index - activeIndex;
+        if (diff > BUSINESSES.length / 2) diff -= BUSINESSES.length;
+        if (diff < -BUSINESSES.length / 2) diff += BUSINESSES.length;
+        return diff;
+      }
+
+      function renderHero() {
+        const active = BUSINESSES[activeIndex];
+        heroGlow.style.background = `radial-gradient(60% 45% at 50% 56%, ${active.glowRgba} 0%, rgba(129, 140, 248, 0.12) 40%, rgba(5, 6, 10, 0) 75%)`;
+
+        cardsTrack.innerHTML = BUSINESSES.map((biz, idx) => {
+          const offset = getRelativeOffset(idx);
+          const isCenter = offset === 0;
+          const translateX = offset * 345 + dragDelta * 0.45;
+          const translateZ = isCenter ? 60 : -95;
+          const rotateY = offset * -14;
+          const scale = isCenter ? 1 : 0.84;
+
+          return `
+            <article
+              data-idx="${idx}"
+              style="
+                transform: translate3d(${translateX}px, 0px, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale});
+                transition: ${isDragging ? "none" : "transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease, border-color 420ms ease, box-shadow 420ms ease"};
+                border-color: ${isCenter ? biz.accentHex : "rgba(255, 255, 255, 0.16)"};
+                box-shadow: ${isCenter ? `0 24px 70px -15px ${biz.glowRgba}, 0 0 0 1px rgba(255,255,255,0.14)` : "0 18px 40px -20px rgba(0, 0, 0, 0.9)"};
+              "
+              class="group absolute w-[310px] overflow-hidden rounded-2xl border bg-[#0B0D14] sm:w-[400px] md:w-[460px] ${isCenter ? "z-30 cursor-pointer" : "z-10 cursor-pointer opacity-75 hover:opacity-100"}"
+            >
+              <div class="relative h-[240px] w-full overflow-hidden bg-[#080A10] sm:h-[290px] md:h-[315px]">
+                <img src="${biz.image}" alt="${biz.name}" draggable="false" class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+                <div class="card-glare pointer-events-none absolute inset-0 z-10 opacity-0 transition-opacity duration-200"></div>
+                <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#06070B] via-[#06070B]/45 to-black/20"></div>
+                <span class="absolute left-4 top-4 z-20 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 font-mono text-[11px] tracking-widest text-white/90 backdrop-blur-md">
+                  ${biz.number}
+                </span>
+                <div class="absolute inset-x-5 bottom-5 z-20 flex items-end justify-between gap-3">
+                  <div>
+                    <h2 class="font-display text-xl font-bold tracking-wide text-white uppercase sm:text-2xl">${biz.name}</h2>
+                    <p class="mt-0.5 font-mono text-[11px] tracking-wider text-white/75 uppercase">${biz.category}</p>
+                  </div>
+                  ${
+                    isCenter
+                      ? `<button type="button" data-open-modal="${idx}" aria-label="Ver informações de ${biz.name}" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white hover:text-black">↗</button>`
+                      : ""
+                  }
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        dotsEl.innerHTML = BUSINESSES.map(
+          (biz, idx) => `
+          <button
+            type="button"
+            data-dot="${idx}"
+            aria-label="Selecionar ${biz.name}"
+            class="h-1.5 rounded-full transition-all duration-300 ${idx === activeIndex ? "w-6 bg-white" : "w-1.5 bg-white/30 hover:bg-white/60"}"
+          ></button>
+        `
+        ).join("");
+      }
+
+      function renderShowcase() {
+        const active = BUSINESSES[activeIndex];
+        showcaseTabs.innerHTML = BUSINESSES.map(
+          (biz, idx) => `
+          <button
+            type="button"
+            data-tab="${idx}"
+            class="rounded-full border px-4 py-2 font-mono text-xs tracking-wider transition ${idx === activeIndex ? "border-white bg-white text-[#05060A]" : "border-white/15 bg-white/5 text-white/70 hover:border-white/30 hover:text-white"}"
+          >
+            ${biz.number} ${biz.name}
+          </button>
+        `
+        ).join("");
+
+        showcasePanel.innerHTML = `
+          <div class="relative aspect-[3/2] overflow-hidden rounded-2xl border border-white/10 bg-[#080A10] lg:col-span-6">
+            <img src="${active.image}" alt="${active.name}" class="h-full w-full object-cover object-center" />
+            <span class="absolute left-4 top-4 z-10 rounded-full border border-white/15 bg-black/60 px-3 py-1 font-mono text-[11px] tracking-widest text-white/85 backdrop-blur-md">
+              ${active.slotLabel}
+            </span>
+            ${
+              active.featuredQuantity
+                ? `<div class="absolute bottom-4 right-4 z-10 rounded-2xl border border-white/15 bg-black/70 px-4 py-2.5 text-right backdrop-blur-md">
+                    <p class="font-display text-2xl font-bold leading-none text-white">${active.featuredQuantity.value}</p>
+                    <p class="mt-1 font-mono text-[10px] tracking-widest text-white/65 uppercase">${active.featuredQuantity.label}</p>
+                  </div>`
+                : ""
+            }
+          </div>
+          <div class="flex flex-col justify-between lg:col-span-6">
+            <div>
+              <div class="flex items-center gap-3">
+                <span class="inline-block h-2 w-2 rounded-full" style="background-color: ${active.accentHex}"></span>
+                <span class="font-mono text-xs tracking-[0.2em] text-white/60 uppercase">${active.category}</span>
+              </div>
+              <h3 class="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">${active.name}</h3>
+              <p class="mt-2 text-sm text-white/60">${active.location}</p>
+              <p class="mt-5 text-base leading-relaxed text-white/80">${active.description}</p>
+              <div class="mt-6 flex flex-wrap gap-2">
+                ${active.metadata.map((m) => `<span class="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-xs text-white/75">${m}</span>`).join("")}
+              </div>
+            </div>
+            <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-white/10 pt-6">
+              <a href="${active.primaryActionUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#05060A] transition hover:bg-white/90">
+                ${active.primaryActionLabel} ↗
+              </a>
+              <button type="button" id="showcase-info-btn" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-medium text-white transition hover:border-white/40 hover:bg-white/10">
+                Ver informações
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("showcase-info-btn").addEventListener("click", () => openModal(active));
+      }
+
+      function openModal(biz) {
+        const docsState = biz.documents.map((d) => ({ ...d }));
+        function renderModalContent() {
+          const okCount = docsState.filter((d) => d.ok).length;
+          modalCard.style.borderColor = biz.accentHex;
+          modalCard.style.boxShadow = `0 32px 90px -20px ${biz.glowRgba}`;
+          modalCard.innerHTML = `
+            <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
+              <div class="flex items-center gap-3">
+                <span class="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-xs text-white/85">${biz.indexLabel}</span>
+                <span class="font-mono text-xs tracking-[0.2em] text-white/60 uppercase">${biz.category}</span>
+              </div>
+              <button type="button" data-close-modal class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition hover:border-white/35 hover:text-white">✕</button>
+            </div>
+            <div class="relative aspect-[3/2] max-h-[380px] w-full overflow-hidden bg-[#080A10]">
+              <img src="${biz.image}" alt="${biz.name}" class="h-full w-full object-cover object-center" />
+              <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#0A0D14] via-[#0A0D14]/30 to-transparent"></div>
+              <div class="absolute inset-x-6 bottom-5 z-20 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h3 class="font-display text-2xl font-bold text-white uppercase sm:text-3xl">${biz.name}</h3>
+                  <p class="mt-1 text-xs text-white/70">${biz.location}</p>
+                </div>
+              </div>
+            </div>
+            <div class="space-y-6 p-6 sm:p-8">
+              <p class="text-sm leading-relaxed text-white/80 sm:text-base">${biz.description}</p>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="font-mono text-xs tracking-[0.18em] text-white/85 uppercase">Governança & Dados da Operação</h4>
+                  <span class="rounded-full px-2.5 py-0.5 font-mono text-[11px] ${okCount === docsState.length ? "bg-emerald-500/15 text-emerald-300" : "bg-amber-500/15 text-amber-300"}">
+                    ${okCount}/${docsState.length} conferidos
+                  </span>
+                </div>
+                <ul class="mt-4 divide-y divide-white/8">
+                  ${docsState
+                    .map(
+                      (doc, i) => `
+                    <li class="py-2.5 first:pt-0 last:pb-0">
+                      <button type="button" data-doc-toggle="${i}" class="flex w-full items-center justify-between gap-4 text-left transition hover:opacity-90">
+                        <div class="min-w-0">
+                          <p class="font-mono text-[11px] tracking-wider text-white/50 uppercase">${doc.label}</p>
+                          <p class="truncate text-sm text-white/90">${doc.value}</p>
+                        </div>
+                        <span class="inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 font-mono text-[11px] ${doc.ok ? "border-emerald-400/30 bg-emerald-500/10 text-emerald-300" : "border-white/15 bg-white/5 text-white/50"}">
+                          ${doc.ok ? "OK" : "Conferir"}
+                        </span>
+                      </button>
+                    </li>
+                  `
+                    )
+                    .join("")}
+                </ul>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                <a href="${biz.primaryActionUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#05060A] transition hover:bg-white/90">
+                  ${biz.primaryActionLabel} ↗
+                </a>
+                <button type="button" data-close-modal class="rounded-full border border-white/15 px-5 py-2.5 font-mono text-xs tracking-wider text-white/75 uppercase transition hover:border-white/35 hover:text-white">
+                  Fechar
+                </button>
+              </div>
+            </div>
+          `;
+          modalCard.querySelectorAll("[data-close-modal]").forEach((el) => el.addEventListener("click", closeModal));
+          modalCard.querySelectorAll("[data-doc-toggle]").forEach((el) =>
+            el.addEventListener("click", () => {
+              const i = Number(el.getAttribute("data-doc-toggle"));
+              docsState[i].ok = !docsState[i].ok;
+              renderModalContent();
+            })
+          );
+        }
+        renderModalContent();
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function selectIndex(idx) {
+        activeIndex = (idx + BUSINESSES.length) % BUSINESSES.length;
+        renderHero();
+        renderShowcase();
+      }
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      document.getElementById("btn-prev").addEventListener("click", () => selectIndex(activeIndex - 1));
+      document.getElementById("btn-next").addEventListener("click", () => selectIndex(activeIndex + 1));
+
+      dotsEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-dot]");
+        if (btn) selectIndex(Number(btn.getAttribute("data-dot")));
+      });
+
+      showcaseTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tab]");
+        if (btn) selectIndex(Number(btn.getAttribute("data-tab")));
+      });
+
+      cardsTrack.addEventListener("click", (e) => {
+        if (hasDragged) return;
+        const openBtn = e.target.closest("[data-open-modal]");
+        if (openBtn) {
+          openModal(BUSINESSES[Number(openBtn.getAttribute("data-open-modal"))]);
+          return;
+        }
+        const card = e.target.closest("article[data-idx]");
+        if (!card) return;
+        const idx = Number(card.getAttribute("data-idx"));
+        if (idx === activeIndex) openModal(BUSINESSES[idx]);
+        else selectIndex(idx);
+      });
+
+      cardsStage.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("a, button")) return;
+        dragStart = e.clientX;
+        hasDragged = false;
+      });
+      cardsStage.addEventListener("pointermove", (e) => {
+        if (dragStart !== null) {
+          const delta = e.clientX - dragStart;
+          if (Math.abs(delta) > 8) {
+            hasDragged = true;
+            isDragging = true;
+            dragDelta = delta;
+            renderHero();
+          }
+          return;
+        }
+        const centerCard = cardsTrack.querySelector(`article[data-idx="${activeIndex}"]`);
+        if (!centerCard) return;
+        const rect = centerCard.getBoundingClientRect();
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          centerCard.style.transform = `translate3d(0px, 0px, 60px) rotateX(${(-ny * 10).toFixed(2)}deg) rotateY(${(nx * 12).toFixed(2)}deg) scale(1)`;
+          const glare = centerCard.querySelector(".card-glare");
+          if (glare) {
+            glare.style.opacity = "1";
+            glare.style.background = `radial-gradient(circle at ${(nx + 0.5) * 100}% ${(ny + 0.5) * 100}%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 55%)`;
+          }
+        }
+      });
+      cardsStage.addEventListener("pointerup", () => {
+        if (dragStart === null) return;
+        if (hasDragged) {
+          if (dragDelta > 48) selectIndex(activeIndex - 1);
+          else if (dragDelta < -48) selectIndex(activeIndex + 1);
+        }
+        dragStart = null;
+        isDragging = false;
+        dragDelta = 0;
+        renderHero();
+        requestAnimationFrame(() => (hasDragged = false));
+      });
+      cardsStage.addEventListener(
+        "wheel",
+        (e) => {
+          const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+          if (!horizontal) return;
+          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          if (Math.abs(delta) < 18) return;
+          const now = Date.now();
+          if (now - wheelLock < 520) return;
+          wheelLock = now;
+          e.preventDefault();
+          selectIndex(activeIndex + (delta > 0 ? 1 : -1));
+        },
+        { passive: false }
+      );
+
+      heroSection.addEventListener("pointermove", (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        heroSection.style.setProperty("--mx", `${(((e.clientX - rect.left) / Math.max(rect.width, 1)) * 100).toFixed(1)}%`);
+        heroSection.style.setProperty("--my", `${(((e.clientY - rect.top) / Math.max(rect.height, 1)) * 100).toFixed(1)}%`);
+      });
+
+      window.addEventListener(
+        "scroll",
+        () => {
+          const rect = heroWrapper.getBoundingClientRect();
+          const scrollable = Math.max(heroWrapper.offsetHeight - window.innerHeight, 1);
+          if (-rect.top < 20 || -rect.top > scrollable + 40) return;
+          const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+          const zone = Math.min(BUSINESSES.length - 1, Math.floor(progress * BUSINESSES.length));
+          if (lastScrollZone !== zone) {
+            lastScrollZone = zone;
+            selectIndex(zone);
+          }
+        },
+        { passive: true }
+      );
+
+      // Three.js 3D Starfield + Accent Bokeh
+      const container = document.getElementById("three-container");
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, (container.clientWidth || window.innerWidth) / (container.clientHeight || window.innerHeight), 0.1, 100);
+      camera.position.set(0, 0, 8.5);
+
+      const pCanvas = document.createElement("canvas");
+      pCanvas.width = 64;
+      pCanvas.height = 64;
+      const pCtx = pCanvas.getContext("2d");
+      const pGrad = pCtx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      pGrad.addColorStop(0, "rgba(255,255,255,1)");
+      pGrad.addColorStop(0.35, "rgba(255,255,255,0.7)");
+      pGrad.addColorStop(1, "rgba(255,255,255,0)");
+      pCtx.fillStyle = pGrad;
+      pCtx.fillRect(0, 0, 64, 64);
+      const particleTex = new THREE.CanvasTexture(pCanvas);
+
+      const starPos = new Float32Array(180 * 3);
+      for (let i = 0; i < 180; i++) {
+        starPos[i * 3] = (((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 - 0.5) * 24;
+        starPos[i * 3 + 1] = (((Math.sin(i * 78.233) * 43758.5453) % 1 + 1) % 1 - 0.5) * 14;
+        starPos[i * 3 + 2] = -(((Math.sin(i * 39.425) * 43758.5453) % 1 + 1) % 1) * 10 - 0.5;
+      }
+      const starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+      const starField = new THREE.Points(
+        starGeo,
+        new THREE.PointsMaterial({ color: 0xe2e8f0, map: particleTex, size: 0.11, transparent: true, opacity: 0.72, depthWrite: false, blending: THREE.AdditiveBlending })
+      );
+      scene.add(starField);
+
+      const bokehPos = new Float32Array(42 * 3);
+      for (let i = 0; i < 42; i++) {
+        bokehPos[i * 3] = (((Math.sin((i + 50) * 19.19) * 24634.6345) % 1 + 1) % 1 - 0.5) * 18;
+        bokehPos[i * 3 + 1] = (((Math.sin((i + 50) * 47.73) * 24634.6345) % 1 + 1) % 1 - 0.5) * 10;
+        bokehPos[i * 3 + 2] = -(((Math.sin((i + 50) * 91.11) * 24634.6345) % 1 + 1) % 1) * 6 - 0.5;
+      }
+      const bokehGeo = new THREE.BufferGeometry();
+      bokehGeo.setAttribute("position", new THREE.BufferAttribute(bokehPos, 3));
+      const bokehMat = new THREE.PointsMaterial({ color: new THREE.Color(BUSINESSES[activeIndex].accentHex), map: particleTex, size: 0.24, transparent: true, opacity: 0.42, depthWrite: false, blending: THREE.AdditiveBlending });
+      const bokehField = new THREE.Points(bokehGeo, bokehMat);
+      scene.add(bokehField);
+
+      const pointer = { x: 0, y: 0 };
+      window.addEventListener("pointermove", (e) => {
+        pointer.x = (e.clientX / Math.max(window.innerWidth, 1) - 0.5) * 2;
+        pointer.y = (e.clientY / Math.max(window.innerHeight, 1) - 0.5) * 2;
+      }, { passive: true });
+      window.addEventListener("resize", () => {
+        camera.aspect = (container.clientWidth || window.innerWidth) / (container.clientHeight || window.innerHeight);
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
+      });
+
+      const targetColor = new THREE.Color();
+      const clock = new THREE.Clock();
+      function animate() {
+        const elapsed = clock.getElapsedTime();
+        targetColor.set(BUSINESSES[activeIndex].accentHex);
+        bokehMat.color.lerp(targetColor, 0.08);
+        const rx = -pointer.y * 0.06;
+        const ry = pointer.x * 0.1 + activeIndex * -0.08;
+        starField.rotation.y += (ry - starField.rotation.y) * 0.05;
+        starField.rotation.x += (rx - starField.rotation.x) * 0.05;
+        starField.rotation.z = elapsed * 0.012;
+        bokehField.rotation.y += (ry * 1.4 - bokehField.rotation.y) * 0.04;
+        bokehField.rotation.x += (rx * 1.4 - bokehField.rotation.x) * 0.04;
+        bokehField.rotation.z = -elapsed * 0.018;
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+
+      renderHero();
+      renderShowcase();
+      animate();
+    </script>
+  </body>
+</html>
