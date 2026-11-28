@@ -188,9 +188,6 @@ export default function HeroStage({
         <p className="mt-3 font-display text-base font-medium tracking-[0.18em] text-white/95 uppercase sm:text-xl">
           {SITE_DATA.hero.headline}
         </p>
-        <p className="mt-1.5 max-w-xl text-sm text-white/60 sm:text-base">
-          {SITE_DATA.hero.supportingCopy}
-        </p>
       </div>
 
       {/* Larger Interactive Tactile 3D Cards Stage */}

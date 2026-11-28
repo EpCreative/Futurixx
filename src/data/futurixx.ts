@@ -48,8 +48,6 @@ export const SITE_DATA = {
   ],
   hero: {
     headline: "O FUTURO REÚNE EXPERIÊNCIAS.",
-    supportingCopy:
-      "Holding de hospitalidade, short stay e varejo. Cada operação com marca, equipe e site próprios.",
   },
   about: {
     eyebrow: "SOBRE A FUTURIXX",
