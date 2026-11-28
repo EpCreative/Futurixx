@@ -326,8 +326,8 @@ export default function HeroStage({
 
       {/* Carousel Controls */}
       <div className="relative z-20 mx-auto mt-1 flex flex-col items-center gap-2">
-        <p className="font-mono text-[11px] tracking-[0.2em] text-white/50 uppercase">
-          Clique na operação para ver detalhes e governança
+        <p className="font-mono text-[11px] tracking-[0.22em] text-white/55 uppercase">
+          {activeBusiness.indexLabel} · Role ou clique na operação
         </p>
         <div className="flex items-center gap-4">
           <button
