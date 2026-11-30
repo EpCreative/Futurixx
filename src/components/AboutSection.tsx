@@ -1,10 +1,16 @@
 import { SITE_DATA } from "@/data/futurixx";
 
-export default function AboutSection() {
+interface AboutSectionProps {
+  isLight?: boolean;
+}
+
+export default function AboutSection({ isLight = false }: AboutSectionProps) {
   return (
     <section
       id="sobre"
-      className="bg-[#F5F6F8] py-24 text-[#0D0F14]"
+      className={`py-24 text-[#0D0F14] transition-colors duration-300 ${
+        isLight ? "bg-[#ECEEF3]" : "bg-[#F5F6F8]"
+      }`}
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-3xl text-center">

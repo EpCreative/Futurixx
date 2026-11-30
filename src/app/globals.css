@@ -10,10 +10,20 @@
   color-scheme: dark;
 }
 
+html.theme-light {
+  color-scheme: light;
+}
+
 body {
   background-color: #05060a;
   color: #f5f6f8;
   overflow-x: hidden;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+html.theme-light body {
+  background-color: #f6f7fa;
+  color: #0d0f14;
 }
 
 /* Liquid-glass iridescent wordmark with pointer-reactive specular sheen */
@@ -37,6 +47,24 @@ body {
   color: transparent;
   filter: drop-shadow(0 14px 40px rgba(155, 132, 183, 0.28))
     drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+}
+
+html.theme-light .futurixx-wordmark {
+  background-image:
+    radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 40%),
+      rgba(124, 58, 237, 0.9) 0%,
+      rgba(59, 130, 246, 0.55) 38%,
+      transparent 72%
+    ),
+    linear-gradient(
+      180deg,
+      #0d0f14 0%,
+      #272b3b 45%,
+      #4c4375 78%,
+      #0d0f14 100%
+    );
+  filter: drop-shadow(0 12px 28px rgba(13, 15, 20, 0.14));
 }
 
 .glass-panel {

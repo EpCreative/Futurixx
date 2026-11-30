@@ -7,6 +7,7 @@ interface HeroOrbitalSceneProps {
   activeIndex: number;
   dragDelta: number;
   accentHex: string;
+  isLight?: boolean;
 }
 
 function createSoftParticleTexture(): THREE.CanvasTexture {
@@ -38,13 +39,14 @@ export default function HeroOrbitalScene({
   activeIndex,
   dragDelta,
   accentHex,
+  isLight = false,
 }: HeroOrbitalSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const stateRef = useRef({ activeIndex, dragDelta, accentHex });
+  const stateRef = useRef({ activeIndex, dragDelta, accentHex, isLight });
 
   useEffect(() => {
-    stateRef.current = { activeIndex, dragDelta, accentHex };
-  }, [activeIndex, dragDelta, accentHex]);
+    stateRef.current = { activeIndex, dragDelta, accentHex, isLight };
+  }, [activeIndex, dragDelta, accentHex, isLight]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -163,16 +165,37 @@ export default function HeroOrbitalScene({
     window.addEventListener("resize", handleResize);
 
     const targetColor = new THREE.Color(accentHex);
+    const lightStarColor = new THREE.Color(0x334155);
+    const darkStarColor = new THREE.Color(0xe2e8f0);
     const clock = new THREE.Clock();
     let rafId = 0;
 
     const renderFrame = () => {
       const elapsed = clock.getElapsedTime();
-      const { activeIndex: idx, dragDelta: drag, accentHex: hex } =
-        stateRef.current;
+      const {
+        activeIndex: idx,
+        dragDelta: drag,
+        accentHex: hex,
+        isLight: lightMode,
+      } = stateRef.current;
 
       targetColor.set(hex);
       bokehMat.color.lerp(targetColor, 0.08);
+
+      const desiredBlending = lightMode
+        ? THREE.NormalBlending
+        : THREE.AdditiveBlending;
+      if (starMat.blending !== desiredBlending) {
+        starMat.blending = desiredBlending;
+        starMat.opacity = lightMode ? 0.35 : 0.72;
+        starMat.needsUpdate = true;
+      }
+      if (bokehMat.blending !== desiredBlending) {
+        bokehMat.blending = desiredBlending;
+        bokehMat.opacity = lightMode ? 0.28 : 0.42;
+        bokehMat.needsUpdate = true;
+      }
+      starMat.color.lerp(lightMode ? lightStarColor : darkStarColor, 0.1);
 
       if (!prefersReducedMotion) {
         const targetRotY = pointer.x * 0.1 + idx * -0.08 + drag * 0.0008;
