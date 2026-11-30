@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -22,6 +23,11 @@ export default function BusinessModal({
   isLight = false,
 }: BusinessModalProps) {
   const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!business) return;
@@ -31,14 +37,20 @@ export default function BusinessModal({
     }
     setCheckedIds(initial);
 
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [business, onClose]);
 
-  if (!business) return null;
+  if (!business || !mounted) return null;
 
   const validatedCount = business.documents.filter(
     (doc) => checkedIds[doc.id]
@@ -49,7 +61,7 @@ export default function BusinessModal({
     setCheckedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -290,6 +302,7 @@ export default function BusinessModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
